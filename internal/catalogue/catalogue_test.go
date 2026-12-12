@@ -1,12 +1,13 @@
 package catalogue
 
 import (
-	"os"
+	"io/fs"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
 
+	"github.com/pkgshed/txtape"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -33,6 +34,17 @@ func loadBuiltin(t *testing.T) Suite {
 	loaded, err := Load(suite.Files)
 	require.NoError(t, err)
 	return loaded
+}
+
+// fixtureSuite serves testdata/NAME.txtape, a suite of job files and
+// profiles in one archive.
+func fixtureSuite(t *testing.T, name string) fs.FS {
+	t.Helper()
+	archive, err := txtape.ParseFile(filepath.Join("testdata", name+".txtape"))
+	require.NoError(t, err)
+	files, err := archive.FS()
+	require.NoError(t, err)
+	return files
 }
 
 func TestBuiltinSuiteHasItsProfiles(t *testing.T) {
@@ -94,7 +106,7 @@ func TestBuiltinSweepsVaryTheirOption(t *testing.T) {
 
 func TestLoadRejectsUnknownProfileJob(t *testing.T) {
 	// Arrange
-	fsys := os.DirFS("testdata/unknown-job")
+	fsys := fixtureSuite(t, "unknown-job")
 
 	// Act
 	_, err := Load(fsys)
@@ -112,7 +124,7 @@ func TestLoadRejectsBadReferences(t *testing.T) {
 	for name, want := range tests {
 		t.Run(name, func(t *testing.T) {
 			// Arrange
-			fsys := os.DirFS(filepath.Join("testdata", name))
+			fsys := fixtureSuite(t, name)
 
 			// Act
 			_, err := Load(fsys)
