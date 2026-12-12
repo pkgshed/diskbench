@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/pkgshed/txtape"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
@@ -51,18 +52,15 @@ func TestVariables(t *testing.T) {
 }
 
 func TestParseRejectsInvalidProfiles(t *testing.T) {
-	paths, err := filepath.Glob(filepath.Join("testdata", "invalid", "*.json"))
+	// The archive holds one profile per entry, each broken in its own way.
+	archive, err := txtape.ParseFile(filepath.Join("testdata", "invalid.txtape"))
 	require.NoError(t, err)
-	require.NotEmpty(t, paths)
+	require.NotEmpty(t, archive.Files)
 
-	for _, path := range paths {
-		t.Run(filepath.Base(path), func(t *testing.T) {
-			// Arrange
-			data, err := os.ReadFile(path)
-			require.NoError(t, err)
-
+	for _, file := range archive.Files {
+		t.Run(file.Name, func(t *testing.T) {
 			// Act
-			_, err = Parse("broken", data)
+			_, err := Parse("broken", file.Data)
 
 			// Assert
 			assert.Error(t, err)

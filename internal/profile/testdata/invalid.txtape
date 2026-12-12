@@ -1,0 +1,74 @@
+#!txtape/v1
+Profiles that Parse rejects, one case per entry.
+-- empty-jobs.json
+{
+  "description": "Short.",
+  "size": "4GiB",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"burst": "10s", "point": "5s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "jobs": []
+}
+-- fractional-seconds.json
+{
+  "description": "Short.",
+  "size": "4GiB",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"burst": "10s", "point": "1.5s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "jobs": ["prepare/fill", "random/randread-4k-qd32"]
+}
+-- missing-runtime-class.json
+{
+  "description": "Short.",
+  "size": "4GiB",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"point": "5s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "jobs": ["prepare/fill", "random/randread-4k-qd32"]
+}
+-- repeated-job.json
+{
+  "description": "Short.",
+  "size": "4GiB",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"burst": "10s", "point": "5s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "jobs": ["prepare/fill", "prepare/fill"]
+}
+-- unknown-field.json
+{
+  "description": "Short.",
+  "size": "4GiB",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"burst": "10s", "point": "5s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "extra": 1, "jobs": ["prepare/fill", "random/randread-4k-qd32"]
+}
+-- unknown-runtime-class.json
+{
+  "description": "Short.",
+  "size": "4GiB",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"blast": "10s", "point": "5s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "jobs": ["prepare/fill", "random/randread-4k-qd32"]
+}
+-- unparsable-size.json
+{
+  "description": "Short.",
+  "size": "four",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"burst": "10s", "point": "5s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "jobs": ["prepare/fill", "random/randread-4k-qd32"]
+}
+-- zero-runtime.json
+{
+  "description": "Short.",
+  "size": "4GiB",
+  "ramp_time": "2s",
+  "settle_time": "0s",
+  "runtime": {"burst": "10s", "point": "0s", "standard": "15s", "medium": "1m", "sustained": "3m"},
+  "jobs": ["prepare/fill", "random/randread-4k-qd32"]
+}

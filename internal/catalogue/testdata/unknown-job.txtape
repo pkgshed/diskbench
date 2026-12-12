@@ -1,0 +1,18 @@
+#!txtape/v1
+A suite whose profile names a job that doesn't exist: random/b.
+-- profiles/p.json
+{
+  "description": "Names a job that does not exist.",
+  "size": "1GiB",
+  "ramp_time": "0s",
+  "settle_time": "0s",
+  "runtime": {"burst": "1s", "point": "1s", "standard": "1s", "medium": "1s", "sustained": "1s"},
+  "jobs": ["random/a", "random/b"]
+}
+-- jobs/random/a.fio
+# diskbench:title = A
+# diskbench:category = random
+# diskbench:metric = read.iops
+
+[a]
+rw=randread

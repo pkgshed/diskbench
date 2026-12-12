@@ -1,0 +1,2 @@
+# txtape archives must stay byte for byte.
+*.txtape -text

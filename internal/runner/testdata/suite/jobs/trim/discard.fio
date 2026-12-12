@@ -1,8 +1,0 @@
-# diskbench:title    = Device discard
-# diskbench:category = trim
-# diskbench:metric   = trim.iops
-# diskbench:requires = block-device
-
-[discard]
-filename=${TARGET}
-runtime=${RUNTIME}

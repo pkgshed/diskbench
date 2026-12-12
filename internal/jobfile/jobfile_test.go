@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/pkgshed/txtape"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -26,6 +27,21 @@ func parseFile(path string) (Job, error) {
 		return Job{}, err
 	}
 	return Parse(strings.TrimSuffix(filepath.Base(path), ".fio"), source)
+}
+
+// fixtureCases reads testdata/NAME.txtape, an archive of job files with
+// one case per entry.
+func fixtureCases(t *testing.T, name string) []txtape.File {
+	t.Helper()
+	archive, err := txtape.ParseFile(filepath.Join("testdata", name+".txtape"))
+	require.NoError(t, err)
+	require.NotEmpty(t, archive.Files)
+	return archive.Files
+}
+
+// parseCase parses the job file of one case of an archive.
+func parseCase(file txtape.File) (Job, error) {
+	return Parse(strings.TrimSuffix(file.Name, ".fio"), file.Data)
 }
 
 func sectionNames(sections []Section) []string {
@@ -66,14 +82,10 @@ func TestParseReadsReference(t *testing.T) {
 }
 
 func TestParseRejectsInvalidFiles(t *testing.T) {
-	paths, err := filepath.Glob(filepath.Join("testdata", "invalid-header", "*.fio"))
-	require.NoError(t, err)
-	require.NotEmpty(t, paths)
-
-	for _, path := range paths {
-		t.Run(filepath.Base(path), func(t *testing.T) {
+	for _, file := range fixtureCases(t, "invalid-header") {
+		t.Run(file.Name, func(t *testing.T) {
 			// Act
-			_, err := parseFile(path)
+			_, err := parseCase(file)
 
 			// Assert
 			assert.Error(t, err)
@@ -189,14 +201,10 @@ func TestLayoutOfSizeBoundJob(t *testing.T) {
 }
 
 func TestLayoutRejectsInvalidOptions(t *testing.T) {
-	paths, err := filepath.Glob(filepath.Join("testdata", "invalid-layout", "*.fio"))
-	require.NoError(t, err)
-	require.NotEmpty(t, paths)
-
-	for _, path := range paths {
-		t.Run(filepath.Base(path), func(t *testing.T) {
+	for _, file := range fixtureCases(t, "invalid-layout") {
+		t.Run(file.Name, func(t *testing.T) {
 			// Arrange
-			job, err := parseFile(path)
+			job, err := parseCase(file)
 			require.NoError(t, err)
 
 			// Act
