@@ -1,0 +1,69 @@
+#!txtape/v1
+Job files whose diskbench header or section layout Parse rejects, one case
+per entry.
+-- global-only.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+
+[global]
+rw=read
+-- include.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+
+include common.fio
+[job]
+-- missing-metric.fio
+# diskbench:title = T
+# diskbench:category = c
+
+[job]
+rw=read
+-- option-before-section.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+rw=read
+
+[job]
+-- repeated-key.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:title = U
+# diskbench:metric = read.iops
+
+[job]
+rw=read
+-- unknown-key.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+# diskbench:metrik = x
+
+[job]
+rw=read
+-- unknown-measure.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.speed
+
+[job]
+rw=read
+-- unknown-requirement.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+# diskbench:requires = nfs
+
+[job]
+rw=read
+-- unknown-sweep.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+# diskbench:sweep = rw
+
+[job]
+rw=read

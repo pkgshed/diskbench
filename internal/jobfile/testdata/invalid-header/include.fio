@@ -1,6 +1,0 @@
-# diskbench:title = T
-# diskbench:category = c
-# diskbench:metric = read.iops
-
-include common.fio
-[job]

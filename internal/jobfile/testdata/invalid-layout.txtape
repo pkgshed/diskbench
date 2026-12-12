@@ -1,0 +1,24 @@
+#!txtape/v1
+Job files that Parse accepts but whose options Layout rejects, one case
+per entry.
+-- numjobs-not-a-number.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+
+[job]
+numjobs=many
+-- numjobs-zero.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+
+[job]
+numjobs=0
+-- runtime-not-a-duration.fio
+# diskbench:title = T
+# diskbench:category = c
+# diskbench:metric = read.iops
+
+[job]
+runtime=soon

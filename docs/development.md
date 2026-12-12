@@ -86,7 +86,7 @@ The code is organized as follows:
 
 The tests use recorded fio output and need neither fio nor a disk. They follow the arrange, act, assert pattern with testify, and load their inputs from `testdata/` directories. Large expected outputs, such as the CSV exports and the plan text, are golden files that `gotest.tools/v3/golden` compares. After an intended change, review the diff of `just update-golden`.
 
-To give a test a tree of files, describe the tree in a [txtape](https://github.com/pkgshed/txtape) archive, a single text file that holds every file and link of the tree, as the tests of `internal/target`, `internal/runner`, and `internal/catalogue` do. A reader sees the whole fixture in one file, and an archive can hold names that a Go module can't: `go install` refuses a module with a file path that holds a colon, such as the names of the sysfs tree.
+To give a test a tree of files, describe the tree in a [txtape](https://github.com/pkgshed/txtape) archive, a single text file that holds every file and link of the tree, as the tests of `internal/target`, `internal/runner`, and `internal/catalogue` do. A set of small cases fits one archive as well, with one case per entry, as the invalid job files of `internal/jobfile` and the invalid profiles of `internal/profile` do. A reader sees the whole fixture in one file, and an archive can hold names that a Go module can't: `go install` refuses a module with a file path that holds a colon, such as the names of the sysfs tree. The recorded run in `internal/results/testdata/run` stays a directory, because the code under test reads run directories from disk.
 
 The frontend tests use vitest. They cover the formatting, data access, comparison, readings, archive reading, and chart building code.
 
