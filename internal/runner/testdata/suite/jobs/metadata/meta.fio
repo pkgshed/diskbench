@@ -1,8 +1,0 @@
-# diskbench:title    = File create
-# diskbench:category = metadata
-# diskbench:metric   = read.iops
-# diskbench:requires = filesystem
-
-[create]
-directory=${META_DIR}
-ioengine=filecreate

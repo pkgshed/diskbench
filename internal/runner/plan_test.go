@@ -1,11 +1,11 @@
 package runner
 
 import (
-	"os"
 	"path/filepath"
 	"testing"
 	"time"
 
+	"github.com/pkgshed/txtape"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"gotest.tools/v3/golden"
@@ -16,11 +16,16 @@ import (
 	"github.com/pkgshed/diskbench/internal/units"
 )
 
-// testdata/suite holds three jobs: one for any target, one that needs a
-// filesystem and one that needs a block device.
+// loadSuite serves testdata/suite.txtape: three jobs, one for any target,
+// one that needs a filesystem and one that needs a block device, and the
+// profile test that runs them.
 func loadSuite(t *testing.T) (catalogue.Suite, profile.Profile) {
 	t.Helper()
-	suite, err := catalogue.Load(os.DirFS(filepath.Join("testdata", "suite")))
+	archive, err := txtape.ParseFile(filepath.Join("testdata", "suite.txtape"))
+	require.NoError(t, err)
+	files, err := archive.FS()
+	require.NoError(t, err)
+	suite, err := catalogue.Load(files)
 	require.NoError(t, err)
 	return suite, suite.Profiles["test"]
 }

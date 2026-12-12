@@ -1,0 +1,41 @@
+#!txtape/v1
+A suite of three jobs, one for each kind of target: one runs on any target,
+one needs a filesystem, and one needs a block device. Its profile runs
+all three.
+-- profiles/test.json
+{
+  "description": "Three jobs, one for each kind of target.",
+  "size": "1GiB",
+  "ramp_time": "5s",
+  "settle_time": "10s",
+  "runtime": {"burst": "1s", "point": "1s", "standard": "60s", "medium": "1m", "sustained": "1m"},
+  "jobs": ["random/read", "metadata/meta", "trim/discard"]
+}
+-- jobs/random/read.fio
+# diskbench:title    = Random read
+# diskbench:category = random
+# diskbench:metric   = read.iops
+
+[read]
+filename=${TARGET}
+size=${SIZE}
+runtime=${RUNTIME}
+ramp_time=${RAMP_TIME}
+-- jobs/metadata/meta.fio
+# diskbench:title    = File create
+# diskbench:category = metadata
+# diskbench:metric   = read.iops
+# diskbench:requires = filesystem
+
+[create]
+directory=${META_DIR}
+ioengine=filecreate
+-- jobs/trim/discard.fio
+# diskbench:title    = Device discard
+# diskbench:category = trim
+# diskbench:metric   = trim.iops
+# diskbench:requires = block-device
+
+[discard]
+filename=${TARGET}
+runtime=${RUNTIME}
