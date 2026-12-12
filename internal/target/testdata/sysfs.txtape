@@ -1,0 +1,65 @@
+#!txtape/v1
+A tree laid out like /sys: an LVM volume (dm-2) on a SATA partition (sda3),
+and a RAID1 (md0) over two NVMe drives, of which one has a temperature
+sensor. The names keep the colons of the real sysfs, which a Go module
+can't hold as file paths.
+-- class/block/dm-2, type=symlink
+../../devices/virtual/block/dm-2
+-- class/block/nvme0n1, type=symlink
+../../devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1
+-- class/block/nvme1n1, type=symlink
+../../devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1
+-- class/block/sda3, type=symlink
+../../devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/sda3
+-- dev/block/254:2, type=symlink
+../../devices/virtual/block/dm-2
+-- dev/block/259:0, type=symlink
+../../devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1
+-- dev/block/9:0, type=symlink
+../../devices/virtual/block/md0
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/device/firmware_rev
+1B2QGXA7
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/device/hwmon3/temp1_input
+41850
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/device/model
+Example NVMe 2TB
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/holders/md0, type=symlink
+../../../../../../../virtual/block/md0
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/queue/discard_max_bytes
+2199023255040
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/queue/rotational
+0
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/size
+3907029168
+-- devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1/device/model
+Example NVMe 2TB
+-- devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1/holders/md0, type=symlink
+../../../../../../../virtual/block/md0
+-- devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1/size
+3907029168
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/device/model
+QEMU HARDDISK
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/device/rev
+2.5+
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/discard_max_bytes
+0
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/logical_block_size
+512
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/physical_block_size
+4096
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/rotational
+1
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/scheduler
+none [mq-deadline] kyber
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/write_cache
+write back
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/sda3/holders/dm-2, type=symlink
+../../../../../../../../../../virtual/block/dm-2
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/sda3/partition
+3
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/size
+335544320
+-- devices/virtual/block/dm-2/size
+150994944
+-- devices/virtual/block/md0/size
+3906764800

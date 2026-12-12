@@ -86,6 +86,8 @@ The code is organized as follows:
 
 The tests use recorded fio output and need neither fio nor a disk. They follow the arrange, act, assert pattern with testify, and load their inputs from `testdata/` directories. Large expected outputs, such as the CSV exports and the plan text, are golden files that `gotest.tools/v3/golden` compares. After an intended change, review the diff of `just update-golden`.
 
+A test that needs a tree of files, such as the sysfs tree of `internal/target`, reads it from a [txtape](https://github.com/pkgshed/txtape) archive, a single text file that describes the tree. Keep such a tree out of the repository as plain files when its names hold a colon or another character that Go doesn't allow in a module: `go install` refuses a module with such a file path.
+
 The frontend tests use vitest. They cover the formatting, data access, comparison, readings, archive reading, and chart building code.
 
 ## Viewer page

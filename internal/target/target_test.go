@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/pkgshed/txtape"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -20,11 +21,18 @@ func loadMounts(t *testing.T) []Mount {
 	return mounts
 }
 
-// fixtureSysfs is testdata/sysfs: an LVM volume (dm-2) on a SATA
-// partition (sda3), and a RAID1 (md0) over two NVMe drives of which one
-// has a temperature sensor.
-func fixtureSysfs() sysfs {
-	return sysfs{files: os.DirFS(filepath.Join("testdata", "sysfs")), root: "/sys"}
+// fixtureSysfs serves testdata/sysfs.txtape: an LVM volume (dm-2) on a
+// SATA partition (sda3), and a RAID1 (md0) over two NVMe drives of which
+// one has a temperature sensor. The tree is an archive rather than a
+// directory, because its names keep the colons of the real sysfs, and a
+// Go module can't hold a file path with a colon.
+func fixtureSysfs(t *testing.T) sysfs {
+	t.Helper()
+	archive, err := txtape.ParseFile(filepath.Join("testdata", "sysfs.txtape"))
+	require.NoError(t, err)
+	files, err := archive.FS()
+	require.NoError(t, err)
+	return sysfs{files: files, root: "/sys"}
 }
 
 func TestParseMountInfo(t *testing.T) {
@@ -83,8 +91,11 @@ func TestMountOf(t *testing.T) {
 }
 
 func TestResolveDeviceThroughLVM(t *testing.T) {
+	// Arrange
+	system := fixtureSysfs(t)
+
 	// Act
-	device, err := fixtureSysfs().resolveDevice(254, 2)
+	device, err := system.resolveDevice(254, 2)
 
 	// Assert
 	require.NoError(t, err)
@@ -106,8 +117,11 @@ func TestResolveDeviceThroughLVM(t *testing.T) {
 }
 
 func TestResolveDeviceThroughRAID(t *testing.T) {
+	// Arrange
+	system := fixtureSysfs(t)
+
 	// Act
-	device, err := fixtureSysfs().resolveDevice(9, 0)
+	device, err := system.resolveDevice(9, 0)
 
 	// Assert
 	require.NoError(t, err)
@@ -124,16 +138,22 @@ func TestResolveDeviceThroughRAID(t *testing.T) {
 }
 
 func TestResolveUnknownDevice(t *testing.T) {
+	// Arrange
+	system := fixtureSysfs(t)
+
 	// Act
-	_, err := fixtureSysfs().resolveDevice(8, 99)
+	_, err := system.resolveDevice(8, 99)
 
 	// Assert
 	assert.Error(t, err)
 }
 
 func TestDiskSize(t *testing.T) {
+	// Arrange
+	system := fixtureSysfs(t)
+
 	// Act
-	size, err := fixtureSysfs().diskSize("dm-2")
+	size, err := system.diskSize("dm-2")
 
 	// Assert
 	require.NoError(t, err)
